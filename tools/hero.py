@@ -39,4 +39,4 @@ bpy.ops.object.select_all(action='DESELECT'); Mh.select_set(True); Mb.select_set
 for o in list(bpy.data.objects):
     if o not in (Ab,Mb): bpy.data.objects.remove(o)
 ys=[(Mb.matrix_world@v.co) for v in Mb.data.vertices]; print('bbox',[ (round(min(c[i] for c in ys),2),round(max(c[i] for c in ys),2)) for i in range(3)])
-bpy.ops.export_scene.gltf(filepath=f'/home/claude/ns/src/hero_{head}.glb',export_format='GLB',export_image_format='NONE',export_animations=False,export_yup=True,export_tangents=False)
+bpy.ops.export_scene.gltf(filepath=f'/home/claude/native-sun/src/hero_{head}.glb',export_format='GLB',export_image_format='NONE',export_animations=False,export_yup=True,export_tangents=False)

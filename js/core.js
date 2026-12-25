@@ -3,17 +3,20 @@ import * as THREE from 'three';
 export { THREE };
 export const Q = new URLSearchParams(location.search), TEST = Q.has('test');
 export const TOUCH = matchMedia('(pointer: coarse)').matches || Q.has('touch');
-export const HI = Q.get('q') ? Q.get('q') === 'high' : !TOUCH;
+const weak = (() => { try { const g = document.createElement('canvas').getContext('webgl'), e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /Intel|UHD|Iris|Vega \d|Radeon\(TM\) Graphics/i.test(n) && !/Arc/i.test(n); } catch { return false; } })();
+export const HI = Q.get('q') ? Q.get('q') === 'high' : !TOUCH && !weak;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const SUN = V(.10, .40, -.91).normalize();
 export const FAR = { n: 512, size: 1024, h: null, s: null, tex: null };
-export const U = { uTime: { value: 0 }, uSun: { value: SUN }, uSunCol: { value: new THREE.Color() }, uOpen: { value: 0 }, tFar: { value: null }, uFree: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uCharge: { value: 1 } };
+const noi = (() => { const n = 256, d = new Uint8Array(n * n), r = rng(1234); for (let i = 0; i < d.length; i++) d[i] = r() * 256; const t = new THREE.DataTexture(d, n, n, THREE.RedFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
+export const U = { tNoi: { value: noi }, uTime: { value: 0 }, uSun: { value: SUN }, uSunCol: { value: new THREE.Color() }, uOpen: { value: 0 }, tFar: { value: null }, uFree: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uCharge: { value: 1 } };
 export const NOISE = `
+uniform sampler2D tNoi;
 float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
-float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= .5; } return s; }`;
+float vn(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return textureLod(tNoi, (i + f + .5) / 256., 0.).r; }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= .5; } return s * 1.03; }`;
 export const FARGL = `uniform sampler2D tFar; float farLit(vec3 p){ vec2 u = p.xz / 1024. + .5; vec2 e = min(u, 1. - u); float k = smoothstep(0., .03, min(e.x, e.y)); float s = texture2D(tFar, u).r; return mix(1., smoothstep(s - 1.2, s + 1.2, p.y), k); }`;
 /** boxes: {x0,x1,y,z0,z1}. Fills FAR.h (roof heights) and FAR.s (below this height the sun is blocked) */
 export function bakeFar(boxes) {
