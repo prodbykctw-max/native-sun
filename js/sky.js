@@ -1,9 +1,9 @@
 // Sky with the sun in it, and the iris the Overcast hung in front of it.
 import { THREE, U, V, SUN, NOISE, mat, clamp, lerp, smooth, rng } from './core.js';
-export const HZ = `vec3 hzc(vec3 d, float o){ float s = max(dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z))), 0.); float w = dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z))) * .5 + .5; return mix(mix(vec3(.155, .115, .185), vec3(.40, .20, .17), w), mix(vec3(.36, .39, .47), vec3(1., .60, .34), w * w), o) + vec3(1., .42, .15) * pow(s, 6.) * mix(.28, .38, o); }`;
+export const HZ = `vec3 hzc(vec3 d, float o){ float s = max(dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z))), 0.); float w = dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z))) * .5 + .5; return mix(mix(vec3(.085, .105, .205), vec3(.50, .235, .115), w * w), mix(vec3(.36, .39, .47), vec3(1., .60, .34), w * w), o) + vec3(1., .42, .15) * pow(s, 6.) * mix(.28, .38, o); }`;
 export const SKYGL = NOISE + 'uniform vec3 uSun; uniform float uOpen, uTime;' + HZ + `
 vec3 sky(vec3 d, float disc){ float y = d.y, s = max(dot(d, uSun), 0.), o = uOpen;
- vec3 hz = hzc(d, o), md = mix(vec3(.15, .125, .235), vec3(.42, .43, .52), o), up = mix(vec3(.022, .036, .085), vec3(.10, .20, .40), o);
+ vec3 hz = hzc(d, o), md = mix(vec3(.095, .115, .265), vec3(.34, .43, .58), o), up = mix(vec3(.014, .032, .095), vec3(.10, .20, .40), o);
  vec3 c = mix(hz, md, smoothstep(-.02, .26, y)); c = mix(c, up, smoothstep(.18, .85, y)); c *= mix(1., .55 + .55 * pow(s * .5 + .5, 1.5), smoothstep(0., .2, y)); c += vec3(1., .47, .18) * (pow(s, 5.) * .32 + pow(s, 40.) * .8) * mix(.55, .7, o);
  if (y > .015) { vec2 p = d.xz / (y + .16) ; float n = fbm(p * 1.5 + vec2(uTime * .004, 0.)), n2 = fbm(p * 1.5 + uSun.xz * .22 + vec2(uTime * .004, 0.)); float a = smoothstep(.47, .78, n) * smoothstep(.015, .14, y); float lit = clamp((n - n2) * 3.2 + .45, 0., 1.); vec3 cl = mix(mix(vec3(.13, .085, .17), vec3(.36, .28, .36), o), mix(vec3(1.15, .45, .22), vec3(1.7, 1.02, .6), o) * (.55 + 1.1 * pow(s, 3.)), lit * (.35 + .65 * pow(s * .5 + .5, 2.))); c = mix(c, cl, a * .88); 
    float st = pow(max(0., 1. - length(fract(d.xz / (y + .3) * 46.) - .5) * 5.), 3.) * step(.965, h1(floor(d.xz / (y + .3) * 46.))); c += st * vec3(.9, .85, 1.) * (1. - a) * smoothstep(.25, .6, y) * (1. - o) * .8; }

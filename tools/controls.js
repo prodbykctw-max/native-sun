@@ -1,8 +1,8 @@
 const S=n.S,K=n.K,out=[];const near=(x,y)=>Math.abs(x)<y;
-const reset=()=>{for(const k in K)K[k]=0;Object.assign(n.T,{mx:0,my:0,beam:0,shield:0,boost:0});S.pos.set(0,150,0);S.vel.set(0,0,0);S.yaw=0;S.pitch=0;S.charge=100;S.free=true};
+const reset=()=>{for(const k in K)K[k]=0;Object.assign(n.T,{mx:0,my:0,beam:0,shield:0,boost:0});S.pos.set(0,150,0);S.facing=0;S.vel.set(0,0,0);S.yaw=0;S.pitch=0;S.charge=100;S.free=true};
 const press=(c,t=1)=>{reset();dispatchEvent(new KeyboardEvent('keydown',{code:c}));go(t);const p=[S.pos.x,S.pos.y-150,S.pos.z].map(v=>+v.toFixed(1));dispatchEvent(new KeyboardEvent('keyup',{code:c}));go(.05);return p};
 const T=(name,ok,v)=>out.push((ok?'PASS ':'FAIL ')+name+' '+JSON.stringify(v));let p;
-p=press('KeyW');T('W forward',p[2]<-12&&near(p[0],1),p);p=press('KeyS');T('S back',p[2]>12,p);p=press('KeyA');T('A left',p[0]<-12,p);p=press('KeyD');T('D right',p[0]>12,p);p=press('Space');T('Space up',p[1]>12,p);p=press('KeyC');T('C down',p[1]<-12,p);p=press('ShiftLeft');T('Shift boost',p[2]<-35,p);
+p=press('KeyW');T('W forward',p[2]<-12&&near(p[0],1),p);p=press('KeyS');T('S back',p[2]>12,p);p=press('KeyA');T('A left',p[0]<-12,p);p=press('KeyD');T('D right',p[0]>12,p);p=press('Space');T('Space up',p[1]>12,p);p=press('KeyC');T('C down',p[1]<-12,p);p=press('ShiftLeft');T('Shift boost',p[2]<-40,p);
 reset();go(1);T('no input stays put',S.pos.distanceTo({x:0,y:150,z:0})<.01,S.pos.toArray());
 reset();n.T.mx=1;go(1);T('stick right',S.pos.x>12,S.pos.x);reset();n.T.my=-1;go(1);T('stick back',S.pos.z>12,S.pos.z);
 reset();K.KeyF=1;go(1);T('beam spends light',S.charge<96,S.charge);reset();K.KeyE=1;go(1);T('shield up',S.shield>.9,S.shield);reset();S.charge=80;n.flare();T('flare spends 40',near(S.charge-40,.01),S.charge);
