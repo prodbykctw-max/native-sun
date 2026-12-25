@@ -10,3 +10,5 @@ Story numbers live in `main.js`: `WAVES` (who shows up at each spire), light gai
 
 ## Credits
 People: Microsoft Rocketbox Avatar Library, MIT (`LICENSE-Rocketbox.txt`). Fonts: Caprasimo and Figtree, SIL Open Font License. three.js, MIT. Suit, cape, city, machines, effects and music are made in code for this game.
+
+- `tools/flop.js` replays the sideways-flop bug and every other way to stop, strafe and turn. `app/` holds the phone app files (icon, manifest, offline copy).

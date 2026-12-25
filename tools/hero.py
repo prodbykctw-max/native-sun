@@ -27,7 +27,9 @@ for f in bm.faces:
         f.material_index=bi; kept+=1
         for l in f.loops: l[uv].uv=(.03,.25)
     else: dl.append(f)
+
 bmesh.ops.delete(bm,geom=dl,context='FACES'); bm.to_mesh(Mb.data); bm.free(); print('collar faces',kept)
+
 keep(Mh,lambda n:'body' not in n)
 off=bw(Ab,'Bip01 Head')-bw(Ah,'Bip01 Head')
 wm=Mh.matrix_world.copy(); Mh.parent=None
@@ -38,5 +40,29 @@ for m in list(Mh.modifiers): Mh.modifiers.remove(m)
 bpy.ops.object.select_all(action='DESELECT'); Mh.select_set(True); Mb.select_set(True); bpy.context.view_layer.objects.active=Mb; bpy.ops.object.join()
 for o in list(bpy.data.objects):
     if o not in (Ab,Mb): bpy.data.objects.remove(o)
+# boots: a smooth shell round each foot, moved by the same bones as the foot inside it
+W=Mb.matrix_world; Wi=W.inverted(); bmat=[i for i,m in enumerate(Mb.data.materials) if 'body' in m.name][0]; made=[]
+for sd in (-1,1):
+    src=[v for v in Mb.data.vertices if (W@v.co).z<.125 and (W@v.co).x*sd>0]; P=[W@v.co for v in src]
+    cx=sum(q.x for q in P)/len(P); bm=bmesh.new()
+    def put(lo,hi,grow,test=lambda q:True):
+        pts=[q for q in P if lo<=q.z<=hi and test(q)]; b2=bmesh.new(); c=sum(pts,Vector())/len(pts)
+        for q in pts:
+            d=q-c; d.z=0; d=d.normalized()*grow if d.length>1e-6 else d; b2.verts.new((q.x+d.x,q.y+d.y,max(q.z,0) if q.z>.02 else -.004))
+        r=bmesh.ops.convex_hull(b2,input=b2.verts); bmesh.ops.delete(b2,geom=list({g for g in r['geom_interior'] if isinstance(g,bmesh.types.BMVert)}|{v for v in b2.verts if not v.link_faces}),context='VERTS')
+        me=bpy.data.meshes.new('t'); b2.to_mesh(me); b2.free(); bm.from_mesh(me)
+    put(0,.07,.006); put(0,.125,.007,lambda q:q.y>-.045)   # the foot, then heel and ankle
+    me=bpy.data.meshes.new('boot'); bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('boot',me); bpy.context.collection.objects.link(o)
+    for m in Mb.data.materials: me.materials.append(m)
+    uvl=me.uv_layers.new(name=Mb.data.uv_layers.active.name)
+    for f in me.polygons: f.material_index=bmat; f.use_smooth=True
+    for l in uvl.data: l.uv=(.03,.25)
+    for v in me.vertices:
+        n=min(range(len(P)),key=lambda i:(P[i]-v.co).length_squared)
+        for g in src[n].groups:
+            nm=Mb.vertex_groups[g.group].name; (o.vertex_groups.get(nm) or o.vertex_groups.new(name=nm)).add([v.index],g.weight,'REPLACE')
+    for v in me.vertices: v.co=Wi@v.co
+    o.matrix_world=W; made.append(o)
+bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in made]; Mb.select_set(True); bpy.context.view_layer.objects.active=Mb; bpy.ops.object.join()
 ys=[(Mb.matrix_world@v.co) for v in Mb.data.vertices]; print('bbox',[ (round(min(c[i] for c in ys),2),round(max(c[i] for c in ys),2)) for i in range(3)])
-bpy.ops.export_scene.gltf(filepath=f'/home/claude/native-sun/src/hero_{head}.glb',export_format='GLB',export_image_format='NONE',export_animations=False,export_yup=True,export_tangents=False)
+bpy.ops.export_scene.gltf(filepath=f'/tmp/hero_{head}.glb',export_format='GLB',export_image_format='NONE',export_animations=False,export_yup=True,export_tangents=False)
