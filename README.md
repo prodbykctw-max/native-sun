@@ -17,3 +17,9 @@ People: Microsoft Rocketbox Avatar Library, MIT (`LICENSE-Rocketbox.txt`). Fonts
 The 12 techniques from the realistic-3d-look skill. `js/city.js` walls, rooms, street, river, caustics; `js/hero.js` skin, rim light; `js/post.js` contact shade, haze, glow, film colour; `mirror()` in `js/main.js` reflections. `tools/cams.sh` takes the same six pictures every time. `?no=maps,rooms,mirror,caustics,skin` turns one off to compare. `?q=low` and `?q=high` force the detail level.
 
 Wall and street scans: Poly Haven, CC0 (factory_brick by Rob Tuytel, plastered_wall_02, concrete_floor_worn_001, asphalt_02 by Rob Tuytel, concrete_pavement_02 by Charlotte Baglioni).
+
+## Booms and blasts
+- `js/blast.js` holds the explosions (fire that cools to smoke, flying pieces, bent air) and the sonic boom (vapor cone). `fx.blast.blast(place, metres)` and `fx.blast.sonic(place, direction, strength, him)`.
+- `tools/sounds.py` mixes the four blast sounds from real recordings, all CC0 from opengameart.org: rubberduck "25 CC0 bang / firework SFX", Joth "Chunky Explosion", NenadSimic "Muffled Distant Explosion".
+- `tools/boom.py` checks when the boom fires and that every machine explodes and cleans up.
+- `js/roofs.js` is the equipment on the roofs.
