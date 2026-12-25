@@ -12,3 +12,8 @@ Story numbers live in `main.js`: `WAVES` (who shows up at each spire), light gai
 People: Microsoft Rocketbox Avatar Library, MIT (`LICENSE-Rocketbox.txt`). Fonts: Caprasimo and Figtree, SIL Open Font License. three.js, MIT. Suit, cape, city, machines, effects and music are made in code for this game.
 
 - `tools/flop.js` replays the sideways-flop bug and every other way to stop, strafe and turn. `app/` holds the phone app files (icon, manifest, offline copy).
+
+## Photoreal pass
+The 12 techniques from the realistic-3d-look skill. `js/city.js` walls, rooms, street, river, caustics; `js/hero.js` skin, rim light; `js/post.js` contact shade, haze, glow, film colour; `mirror()` in `js/main.js` reflections. `tools/cams.sh` takes the same six pictures every time. `?no=maps,rooms,mirror,caustics,skin` turns one off to compare. `?q=low` and `?q=high` force the detail level.
+
+Wall and street scans: Poly Haven, CC0 (factory_brick by Rob Tuytel, plastered_wall_02, concrete_floor_worn_001, asphalt_02 by Rob Tuytel, concrete_pavement_02 by Charlotte Baglioni).

@@ -12,7 +12,7 @@ export function makeSky(scene, R) {
   const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...U, disc: { value: 1 } }, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: 'varying vec3 vD; uniform float disc;\n' + SKYGL + 'void main(){ gl_FragColor = vec4(sky(normalize(vD), disc), 1.); }' });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 20), m); dome.frustumCulled = false; dome.renderOrder = 5; scene.add(dome);
   const pm = new THREE.PMREMGenerator(R), es = new THREE.Scene(), ed = new THREE.Mesh(dome.geometry, m.clone()); ed.material.uniforms = { ...U, disc: { value: 0 } }; es.add(ed); let rt;
-  return { env() { const o = rt; rt = pm.fromScene(es, .02, .1, 50); scene.environment = rt.texture; o?.dispose(); } };
+  return { dome, env() { const o = rt; rt = pm.fromScene(es, .02, .1, 50); scene.environment = rt.texture; o?.dispose(); } };
 }
 /** twelve hooked blades round a hub. swing[i] 0 closed .. 1 thrown clear */
 export function makeIris(scene) {
