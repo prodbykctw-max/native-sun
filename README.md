@@ -23,3 +23,6 @@ Wall and street scans: Poly Haven, CC0 (factory_brick by Rob Tuytel, plastered_w
 - `tools/sounds.py` mixes the four blast sounds from real recordings, all CC0 from opengameart.org: rubberduck "25 CC0 bang / firework SFX", Joth "Chunky Explosion", NenadSimic "Muffled Distant Explosion".
 - `tools/boom.py` checks when the boom fires and that every machine explodes and cleans up.
 - `js/roofs.js` is the equipment on the roofs.
+
+## Slow phones and computers
+`js/cull.js` splits everything that stands still in the city into 64 m blocks and draws only the blocks the camera, the street reflection or the shadow can see. The frame timer in `js/main.js` lowers sharpness first; if that is not enough it redraws shadows every other frame, then drops the street reflection (`__ns.shed()`).
