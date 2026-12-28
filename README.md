@@ -23,3 +23,6 @@ Wall and street scans: Poly Haven, CC0 (factory_brick by Rob Tuytel, plastered_w
 - `tools/sounds.py` mixes the four blast sounds from real recordings, all CC0 from opengameart.org: rubberduck "25 CC0 bang / firework SFX", Joth "Chunky Explosion", NenadSimic "Muffled Distant Explosion".
 - `tools/boom.py` checks when the boom fires and that every machine explodes and cleans up.
 - `js/roofs.js` is the equipment on the roofs.
+
+## Far trees
+Trees past `TREE` metres (top of `js/city.js`) are flat cards showing photographs of the same tree, taken from 64 sides while the game loads (`js/impostor.js`). `?no=treecards` draws them all as models.
