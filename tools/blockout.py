@@ -54,6 +54,12 @@ def figure(name):
     root = bpy.data.objects.new(name, None); sc.collection.objects.link(root); v, f = [], []
     for b in ((-.16, .16, .95, 1.48, -.1, .1), (-.1, .1, 1.55, 1.78, -.11, .1), (-.17, -.03, 0, .95, -.08, .08), (.03, .17, 0, .95, -.08, .08), (-.17, -.03, 0, .08, -.24, 0), (.03, .17, 0, .08, -.24, 0), (-.28, -.18, .8, 1.45, -.06, .06), (.18, .28, .8, 1.45, -.06, .06)): box(v, f, *b)
     o = mesh(name + '_body', v, f, WHO); o.parent = root; return root
+def car(name):
+    root = bpy.data.objects.new(name, None); sc.collection.objects.link(root); v, f = [], []
+    for b in ((-.93, .93, .28, .95, -2.4, 2.4), (-.78, .78, .95, 1.45, -1.5, .9)): box(v, f, *b)
+    for x in (-.95, .75):
+        for z in (-1.75, 1.05): box(v, f, x, x + .2, 0, .68, z, z + .68)
+    o = mesh(name + '_body', v, f, WHO if name != 'patrol' else KEY); o.parent = root; return root
 GLB = dict(x.split('=', 1) for x in A.glb); people = {}
 for name in F.get('actors', {}):
     if name in GLB:
@@ -62,7 +68,7 @@ for name in F.get('actors', {}):
             if o.parent is None: o.parent = root
             if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(WHO)
         root['flip'] = 1
-    else: root = figure(name)
+    else: root = (car if F.get('kinds', {}).get(name) == 'car' else figure)(name)
     people[name] = root
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_end = 6000; cd.clip_start = .1; cam.rotation_mode = 'QUATERNION'
 SUN = Vector(F.get('sun', (.3, .8, .4))); L = bpy.data.lights.new('sun', 'SUN'); L.energy = 3.2; L.angle = .02; lo = bpy.data.objects.new('sun', L); sc.collection.objects.link(lo); d = B(*SUN).normalized(); lo.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()

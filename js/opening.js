@@ -23,7 +23,7 @@ export function makeOpening({ S, U, V, cam, iris, foes, fx, snd, hero, fwd, righ
       foes.tick(dt, chest, S.vel, false); c.aim(cam); S.shake = Math.max(0, S.shake - dt * 1.7); const w = S.shake * S.shake * (id === 'spires' ? 2 : .25), q = U.uTime.value * 19; cam.position.x += Math.sin(q) * w; cam.position.y += Math.sin(q * 1.3 + 1) * w;
       if (id === 'block' || id === 'shade') O.focus.set(100, 0, 236); else if (id === 'wheel' || id === 'spires') O.focus.set(32, 60, 150); else O.focus.copy(S.pos);
       const want = c.shot.say && t > (c.shot.sayAt ?? .35) && t < c.shot.dur - .3 ? c.shot.say : ''; if (want !== said) { said = want; if (want) line.textContent = want; line.classList.toggle('on', !!want); } } };
-  box.querySelector('#skip').onclick = O.end; addEventListener('keydown', e => { if (S.mode === 'film' && (e.code === 'Escape' || e.code === 'KeyP')) { e.preventDefault(); O.end(); } });
+  box.querySelector('#skip').onclick = O.end; addEventListener('keydown', e => { if (S.mode === 'film' && (e.code === 'Escape' || e.code === 'KeyP')) { e.preventDefault(); e.stopImmediatePropagation(); O.end(); } });
   document.addEventListener('visibilitychange', () => { if (S.mode === 'film' && !TEST) snd.pause(document.hidden); });
   return O;
 }
