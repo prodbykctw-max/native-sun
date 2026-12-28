@@ -23,3 +23,9 @@ Wall and street scans: Poly Haven, CC0 (factory_brick by Rob Tuytel, plastered_w
 - `tools/sounds.py` mixes the four blast sounds from real recordings, all CC0 from opengameart.org: rubberduck "25 CC0 bang / firework SFX", Joth "Chunky Explosion", NenadSimic "Muffled Distant Explosion".
 - `tools/boom.py` checks when the boom fires and that every machine explodes and cleans up.
 - `js/roofs.js` is the equipment on the roofs.
+
+## The opening
+Plays once, the first time someone takes flight. After that "Watch the opening" is on the title screen. Skip, Escape or reduced-motion settings go straight to play.
+- `film/opening.json` is the shot list: cameras, marks and captions, in metres. `js/cine.js` plays it, `js/opening.js` moves the sun, the spires and him.
+- `python3 tools/blockout.py film/opening.json --boxes film/boxes.json --glb hero=src/hero.glb --out out/block` draws the same shots in grey in Blender. Change a shot there first, then look at it in the game.
+- `tools/film.py` films it with its sound and checks it for flashing. The last camera has to land where `camera()` starts, or the cut shows.
