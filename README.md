@@ -29,3 +29,6 @@ Plays once, the first time someone takes flight. After that "Watch the opening" 
 - `film/opening.json` is the shot list: cameras, marks and captions, in metres. `js/cine.js` plays it, `js/opening.js` moves the sun, the spires and him.
 - `python3 tools/blockout.py film/opening.json --boxes film/boxes.json --glb hero=src/hero.glb --out out/block` draws the same shots in grey in Blender. Change a shot there first, then look at it in the game.
 - `tools/film.py` films it with its sound and checks it for flashing. The last camera has to land where `camera()` starts, or the cut shows.
+
+## Phones, both ways round
+`js/fullscreen.js` is the same file in every game: the "Swipe up for full screen" screen when an iPhone is sideways and Safari is showing its bars (Android gets a tap for full screen), and the guard that stops a held finger opening menus or selecting text. Change it in one game, copy it to all. Test it on a computer with `?bars=iphone` in a short, wide window.
