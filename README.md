@@ -32,3 +32,12 @@ Plays once, the first time someone takes flight. After that "Watch the opening" 
 
 ## Phones, both ways round
 `js/fullscreen.js` is the same file in every game: the "Swipe up for full screen" screen when an iPhone is sideways and Safari is showing its bars (Android gets a tap for full screen), and the guard that stops a held finger opening menus or selecting text. Change it in one game, copy it to all. Test it on a computer with `?bars=iphone` in a short, wide window.
+
+## Slow phones and computers
+`js/cull.js` splits everything that stands still in the city into 64 m blocks and draws only the blocks the camera, the street reflection or the shadow can see. The frame timer in `js/main.js` lowers sharpness first; if that is not enough it redraws shadows every other frame, then drops the street reflection (`__ns.shed()`).
+
+## Bolts
+`js/sweep.js`: a bolt is checked along its whole path between two pictures, so it cannot pass through him or a machine at a low frame rate.
+
+## The first minute
+The first flight has one harmless machine on the way to the first spire (`scout` in `js/foes.js`, placed by `first()` in `js/main.js`). It never shoots and stays about 40 m ahead until the player boosts; then it is in the way and breaks. That teaches ramming without words. It stops coming once one has been broken, and "Teach me again" on the pause card brings it back.
