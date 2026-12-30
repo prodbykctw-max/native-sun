@@ -35,3 +35,6 @@ Plays once, the first time someone takes flight. After that "Watch the opening" 
 
 ## Bolts
 `js/sweep.js`: a bolt is checked along its whole path between two pictures, so it cannot pass through him or a machine at a low frame rate.
+
+## The first minute
+The first flight has one harmless machine on the way to the first spire (`scout` in `js/foes.js`, placed by `first()` in `js/main.js`). It never shoots and stays about 40 m ahead until the player boosts; then it is in the way and breaks. That teaches ramming without words. It stops coming once one has been broken, and "Teach me again" on the pause card brings it back.
