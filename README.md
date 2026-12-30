@@ -29,3 +29,9 @@ Plays once, the first time someone takes flight. After that "Watch the opening" 
 - `film/opening.json` is the shot list: cameras, marks and captions, in metres. `js/cine.js` plays it, `js/opening.js` moves the sun, the spires and him.
 - `python3 tools/blockout.py film/opening.json --boxes film/boxes.json --glb hero=src/hero.glb --out out/block` draws the same shots in grey in Blender. Change a shot there first, then look at it in the game.
 - `tools/film.py` films it with its sound and checks it for flashing. The last camera has to land where `camera()` starts, or the cut shows.
+
+## Slow phones and computers
+`js/cull.js` splits everything that stands still in the city into 64 m blocks and draws only the blocks the camera, the street reflection or the shadow can see. The frame timer in `js/main.js` lowers sharpness first; if that is not enough it redraws shadows every other frame, then drops the street reflection (`__ns.shed()`).
+
+## Bolts
+`js/sweep.js`: a bolt is checked along its whole path between two pictures, so it cannot pass through him or a machine at a low frame rate.
